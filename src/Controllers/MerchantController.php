@@ -38,18 +38,41 @@ class MerchantController
         $input = json_decode(file_get_contents('php://input'), true);
         
         if (!isset($input['name'], $input['email'])) {
-            $this->json(['error' => 'Missing required fields'], 400);
+            $this->json(['error' => 'Missing required fields', 'received' => $input], 400);
             return;
         }
 
-        $merchant = $this->repository->create([
-            'id' => Uuid::uuid4()->toString(),
-            'name' => $input['name'],
-            'email' => $input['email'],
-            'status' => MerchantStatus::ACTIVE->value,
-        ]);
+        try {
+            $merchant = $this->repository->create([
+                'id' => Uuid::uuid4()->toString(),
+                'name' => $input['name'],
+                'email' => $input['email'],
+                'status' => MerchantStatus::ACTIVE->value,
+            ]);
 
-        $this->json($merchant, 201);
+            // Verify persistence immediately
+            $verified = $this->repository->findById($merchant->id);
+            
+            $dbConfig = \Illuminate\Database\Capsule\Manager::connection()->getConfig();
+
+            $this->json([
+                'status' => 'success',
+                'data' => $merchant,
+                'debug' => [
+                    'persisted' => $verified !== null,
+                    'database' => $dbConfig['database'] ?? 'unknown',
+                    'host' => $dbConfig['host'] ?? 'unknown',
+                    'connection' => \Illuminate\Database\Capsule\Manager::connection()->getName()
+                ]
+            ], 201);
+        } catch (\Exception $e) {
+            $this->json([
+                'error' => 'Failed to create merchant',
+                'message' => $e->getMessage(),
+                'file' => $e->getFile(),
+                'line' => $e->getLine()
+            ], 500);
+        }
     }
 
     public function list(): void

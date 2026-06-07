@@ -12,6 +12,7 @@ class ApiKey extends Model
     protected $table = 'api_keys';
     protected $keyType = 'string';
     public $incrementing = false;
+    public $timestamps = false;
 
     protected $fillable = [
         'id',

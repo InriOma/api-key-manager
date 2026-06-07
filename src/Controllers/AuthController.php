@@ -58,14 +58,18 @@ class AuthController
             return;
         }
 
+        $secret = $_ENV['JWT_SECRET'] ?? getenv('JWT_SECRET') ?? '';
+        $algo = $_ENV['JWT_ALGO'] ?? getenv('JWT_ALGO') ?? 'HS256';
+        $exp = (int)($_ENV['JWT_EXP'] ?? getenv('JWT_EXP') ?? 3600);
+
         $payload = [
-            'iss' => $_ENV['APP_URL'],
+            'iss' => $_ENV['APP_URL'] ?? getenv('APP_URL'),
             'sub' => $admin->id,
             'iat' => time(),
-            'exp' => time() + (int)($_ENV['JWT_EXP'] ?? 3600),
+            'exp' => time() + $exp,
         ];
 
-        $token = JWT::encode($payload, $_ENV['JWT_SECRET'], $_ENV['JWT_ALGO']);
+        $token = JWT::encode($payload, $secret, $algo);
 
         $this->auditService->log('admin_login_success', null, ['admin_id' => $admin->id]);
 

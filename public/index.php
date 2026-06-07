@@ -10,8 +10,12 @@ use function FastRoute\simpleDispatcher;
 use App\Middleware\JwtMiddleware;
 
 // Load environment variables
-$dotenv = Dotenv::createImmutable(__DIR__ . '/..');
-$dotenv->safeLoad();
+try {
+    $dotenv = Dotenv::createImmutable(__DIR__ . '/..');
+    $dotenv->load();
+} catch (\Exception $e) {
+    // Fallback or handle missing .env in production
+}
 
 // Boot Database
 require_once __DIR__ . '/../config/database.php';

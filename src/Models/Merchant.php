@@ -12,6 +12,7 @@ class Merchant extends Model
     protected $table = 'merchants';
     protected $keyType = 'string';
     public $incrementing = false;
+    public $timestamps = false;
 
     protected $fillable = [
         'id',
