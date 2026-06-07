@@ -47,6 +47,12 @@ docker exec -it api-key-manager-app ./vendor/bin/phpunit
 
 ## 🛣 Endpoints Principales
 
+### Panel de Administración (Dashboard)
+El sistema incluye una interfaz gráfica moderna para gestionar el ecosistema sin necesidad de herramientas externas:
+- **Acceso:** Abrir `http://localhost:8080/index.html` en el navegador.
+- **Login:** Se requiere autenticación (Usuario: `admin` / Contraseña: `admin123`).
+- **Funcionalidades:** Listado de comercios, estadísticas en tiempo real, creación de merchants y gestión completa de API Keys (generar, rotar, revocar).
+
 ### Documentación
 - `GET /api/docs` -> Documentación interactiva con Swagger UI.
 - `GET /api/docs/json` -> Especificación OpenAPI en formato YAML.
