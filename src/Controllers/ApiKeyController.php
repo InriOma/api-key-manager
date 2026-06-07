@@ -125,6 +125,14 @@ class ApiKeyController
         $this->rateLimiter->handle($plainKey, 100, 60, function() use ($plainKey) {
             try {
                 $apiKey = $this->service->validateKey($plainKey);
+                
+                // Log successful validation
+                \App\Models\AuditLog::create([
+                    'merchant_id' => $apiKey->merchant_id,
+                    'action' => 'api_key_validation_success',
+                    'payload' => ['ip' => $_SERVER['REMOTE_ADDR'] ?? 'unknown']
+                ]);
+
                 $this->json([
                     'valid' => true,
                     'merchant_id' => $apiKey->merchant_id,

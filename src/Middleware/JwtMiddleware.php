@@ -21,7 +21,7 @@ class JwtMiddleware
 
         $jwt = $matches[1];
         $secret = $_ENV['JWT_SECRET'] ?? getenv('JWT_SECRET') ?? '';
-        $algo = $_ENV['JWT_ALGO'] ?? getenv('JWT_ALGO'] ?? 'HS256';
+        $algo = $_ENV['JWT_ALGO'] ?? getenv('JWT_ALGO') ?? 'HS256';
 
         if (empty($secret)) {
             header('Content-Type: application/json', true, 500);

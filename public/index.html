@@ -166,12 +166,23 @@
             }
         };
 
+        const loadStats = async () => {
+            try {
+                const stats = await API.getDashboardStats();
+                document.getElementById('activeKeysCount').textContent = stats.active_keys;
+                document.getElementById('totalRequestsCount').textContent = stats.requests_24h;
+            } catch (err) {
+                console.error('Error al cargar estadísticas:', err);
+            }
+        };
+
         // Logout
         document.getElementById('logoutBtn').onclick = () => {
             localStorage.removeItem('jwt_token');
             window.location.href = '/login.html';
         };
 
+        loadStats();
         loadMerchants();
     </script>
 </body>

@@ -39,6 +39,10 @@ const API = {
         return this.request(`/api/merchants?page=${page}`);
     },
 
+    getDashboardStats() {
+        return this.request('/api/dashboard/stats');
+    },
+
     getMerchant(id) {
         return this.request(`/api/merchants/${id}`);
     },

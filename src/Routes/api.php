@@ -6,9 +6,9 @@ use FastRoute\RouteCollector;
 use App\Controllers\MerchantController;
 use App\Controllers\ApiKeyController;
 use App\Controllers\AuthController;
-use App\Middleware\JwtMiddleware;
-
 use App\Controllers\SwaggerController;
+use App\Controllers\StatsController;
+use App\Middleware\JwtMiddleware;
 
 return function (RouteCollector $r) {
     // Docs
@@ -24,6 +24,9 @@ return function (RouteCollector $r) {
         $r->addRoute('POST', '/merchants', [MerchantController::class, 'create']);
         $r->addRoute('GET', '/merchants', [MerchantController::class, 'list']);
         $r->addRoute('GET', '/merchants/{id}', [MerchantController::class, 'show']);
+        
+        // Stats
+        $r->addRoute('GET', '/dashboard/stats', [StatsController::class, 'getDashboardStats']);
 
         // API Keys (Merchant specific)
         $r->addRoute('POST', '/merchants/{merchantId}/keys', [ApiKeyController::class, 'create']);
