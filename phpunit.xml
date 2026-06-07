@@ -11,4 +11,16 @@
             <directory suffix="Test.php">./tests/Integration</directory>
         </testsuite>
     </testsuites>
+    <php>
+        <env name="APP_ENV" value="testing"/>
+        <env name="DB_CONNECTION" value="mysql"/>
+        <env name="DB_HOST" value="mysql"/>
+        <env name="DB_PORT" value="3306"/>
+        <env name="DB_DATABASE" value="api_key_manager"/>
+        <env name="DB_USERNAME" value="user"/>
+        <env name="DB_PASSWORD" value="password"/>
+        <env name="JWT_SECRET" value="test_secret"/>
+        <env name="JWT_ALGO" value="HS256"/>
+        <env name="APP_KEY" value="test_app_key"/>
+    </php>
 </phpunit>

@@ -7,14 +7,14 @@ namespace App\Controllers;
 use App\Repositories\MerchantRepository;
 use App\Enums\MerchantStatus;
 use Ramsey\Uuid\Uuid;
-
+use App\Services\AuditService;
 use OpenApi\Attributes as OA;
 
 class MerchantController
 {
     public function __construct(
         private readonly MerchantRepository $repository,
-        private readonly \App\Services\AuditService $auditService
+        private readonly AuditService $auditService
     ) {}
 
     #[OA\Post(
@@ -41,55 +41,40 @@ class MerchantController
         $input = json_decode(file_get_contents('php://input'), true);
         
         if (!isset($input['name'], $input['email'])) {
-            $this->json(['error' => 'Missing required fields', 'received' => $input], 400);
+            $this->json(['error' => 'Missing required fields'], 400);
             return;
         }
 
-        // Habilitar log de queries para esta petición
-        \Illuminate\Database\Capsule\Manager::enableQueryLog();
-
         try {
             $merchantId = Uuid::uuid4()->toString();
-            $merchant = new \App\Models\Merchant();
-            $merchant->id = $merchantId;
-            $merchant->name = $input['name'];
-            $merchant->email = $input['email'];
-            $merchant->status = MerchantStatus::ACTIVE->value;
-            
-            $saved = $merchant->save();
+            $merchant = $this->repository->create([
+                'id' => $merchantId,
+                'name' => $input['name'],
+                'email' => $input['email'],
+                'status' => MerchantStatus::ACTIVE->value,
+            ]);
 
-            if ($saved) {
-                $this->auditService->log('merchant_created', $merchantId, ['name' => $merchant->name]);
-            }
+            $this->auditService->log('merchant_created', $merchantId, ['name' => $merchant->name]);
 
-            $queries = \Illuminate\Database\Capsule\Manager::getQueryLog();
-            $dbConfig = \Illuminate\Database\Capsule\Manager::connection()->getConfig();
-
-            $this->json([
-                'status' => $saved ? 'success' : 'failed',
-                'data' => $merchant,
-                'debug' => [
-                    'persisted' => $this->repository->findById($merchantId) !== null,
-                    'database' => $dbConfig['database'],
-                    'queries' => $queries,
-                    'total_merchants' => \App\Models\Merchant::count()
-                ]
-            ], 201);
+            $this->json($merchant, 201);
         } catch (\Exception $e) {
             $this->json([
                 'error' => 'Failed to create merchant',
-                'message' => $e->getMessage(),
-                'file' => $e->getFile(),
-                'line' => $e->getLine()
+                'message' => $e->getMessage()
             ], 500);
         }
     }
 
     public function list(): void
     {
-        $page = (int) ($_GET['page'] ?? 1);
-        $merchants = $this->repository->getAll();
-        $this->json($merchants);
+        try {
+            $merchants = $this->repository->getAll();
+            // Eloquent pagination returns a LengthAwarePaginator object
+            // which has a 'data' property when serialized to JSON.
+            $this->json($merchants);
+        } catch (\Exception $e) {
+            $this->json(['error' => $e->getMessage()], 500);
+        }
     }
 
     public function show(string $id): void

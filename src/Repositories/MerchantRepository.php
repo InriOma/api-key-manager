@@ -22,6 +22,6 @@ class MerchantRepository
 
     public function getAll(int $perPage = 15): LengthAwarePaginator
     {
-        return Merchant::paginate($perPage);
+        return Merchant::withCount('apiKeys')->paginate($perPage);
     }
 }

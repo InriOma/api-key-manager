@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use Illuminate\Database\Capsule\Manager as Capsule;
+use Illuminate\Pagination\Paginator;
 
 $capsule = new Capsule;
 
@@ -19,5 +20,14 @@ $capsule->addConnection([
 
 $capsule->setAsGlobal();
 $capsule->bootEloquent();
+
+// Set current page resolver for pagination to work outside Laravel
+Paginator::currentPathResolver(function () {
+    return $_SERVER['REQUEST_URI'] ?? '/';
+});
+
+Paginator::currentPageResolver(function ($pageName = 'page') {
+    return (int) ($_GET[$pageName] ?? 1);
+});
 
 return $capsule;

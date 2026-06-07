@@ -26,8 +26,8 @@ return function (RouteCollector $r) {
         $r->addRoute('GET', '/merchants/{id}', [MerchantController::class, 'show']);
 
         // API Keys (Merchant specific)
-        $r->addRoute('POST', '/merchants/{id}/keys', [ApiKeyController::class, 'create']);
-        $r->addRoute('GET', '/merchants/{id}/keys', [ApiKeyController::class, 'listByMerchant']);
+        $r->addRoute('POST', '/merchants/{merchantId}/keys', [ApiKeyController::class, 'create']);
+        $r->addRoute('GET', '/merchants/{merchantId}/keys', [ApiKeyController::class, 'listByMerchant']);
 
         // API Keys (General)
         $r->addRoute('GET', '/keys/{id}', [ApiKeyController::class, 'show']);
