@@ -21,10 +21,14 @@ class ApiKeyService
         private readonly AuditService $auditService
     ) {}
 
-    public function createKey(string $merchantId, ?\DateTime $expiresAt = null): array
+    public function createKey(string $merchantId, \DateTime|string|null $expiresAt = null): array
     {
         $plainKey = bin2hex(random_bytes(32));
         $hash = $this->hashKey($plainKey);
+
+        if (is_string($expiresAt)) {
+            $expiresAt = new \DateTime($expiresAt);
+        }
 
         $apiKey = $this->repository->create([
             'id' => Uuid::uuid4()->toString(),
@@ -88,18 +92,21 @@ class ApiKeyService
             throw new ApiKeyNotFoundException('API Key no encontrada');
         }
 
+        $merchantId = $oldKey->merchant_id;
+        $expiresAt = $oldKey->expires_at;
+
         // Revoke old key
         $this->revokeKey($id);
 
         // Create new key
-        $newKeyData = $this->createKey($oldKey->merchant_id, $oldKey->expires_at);
+        $result = $this->createKey($merchantId, $expiresAt);
 
-        $this->auditService->log('api_key_rotated', $oldKey->merchant_id, [
+        $this->auditService->log('api_key_rotated', $merchantId, [
             'old_api_key_id' => $id,
-            'new_api_key_id' => $newKeyData['api_key']->id
+            'new_api_key_id' => $result['api_key']->id
         ]);
 
-        return $newKeyData;
+        return $result;
     }
 
     private function hashKey(string $plainKey): string
