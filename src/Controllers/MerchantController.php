@@ -12,7 +12,10 @@ use OpenApi\Attributes as OA;
 
 class MerchantController
 {
-    public function __construct(private readonly MerchantRepository $repository) {}
+    public function __construct(
+        private readonly MerchantRepository $repository,
+        private readonly \App\Services\AuditService $auditService
+    ) {}
 
     #[OA\Post(
         path: "/api/merchants",
@@ -42,27 +45,34 @@ class MerchantController
             return;
         }
 
-        try {
-            $merchant = $this->repository->create([
-                'id' => Uuid::uuid4()->toString(),
-                'name' => $input['name'],
-                'email' => $input['email'],
-                'status' => MerchantStatus::ACTIVE->value,
-            ]);
+        // Habilitar log de queries para esta petición
+        \Illuminate\Database\Capsule\Manager::enableQueryLog();
 
-            // Verify persistence immediately
-            $verified = $this->repository->findById($merchant->id);
+        try {
+            $merchantId = Uuid::uuid4()->toString();
+            $merchant = new \App\Models\Merchant();
+            $merchant->id = $merchantId;
+            $merchant->name = $input['name'];
+            $merchant->email = $input['email'];
+            $merchant->status = MerchantStatus::ACTIVE->value;
             
+            $saved = $merchant->save();
+
+            if ($saved) {
+                $this->auditService->log('merchant_created', $merchantId, ['name' => $merchant->name]);
+            }
+
+            $queries = \Illuminate\Database\Capsule\Manager::getQueryLog();
             $dbConfig = \Illuminate\Database\Capsule\Manager::connection()->getConfig();
 
             $this->json([
-                'status' => 'success',
+                'status' => $saved ? 'success' : 'failed',
                 'data' => $merchant,
                 'debug' => [
-                    'persisted' => $verified !== null,
-                    'database' => $dbConfig['database'] ?? 'unknown',
-                    'host' => $dbConfig['host'] ?? 'unknown',
-                    'connection' => \Illuminate\Database\Capsule\Manager::connection()->getName()
+                    'persisted' => $this->repository->findById($merchantId) !== null,
+                    'database' => $dbConfig['database'],
+                    'queries' => $queries,
+                    'total_merchants' => \App\Models\Merchant::count()
                 ]
             ], 201);
         } catch (\Exception $e) {
