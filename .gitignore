@@ -1,0 +1,83 @@
+# Dependencias
+/vendor/
+
+# Composer
+composer.phar
+composer.lock
+
+# Variables de entorno
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+logs/
+storage/logs/
+
+# Cachés
+cache/
+tmp/
+temp/
+
+# Archivos del sistema
+.DS_Store
+Thumbs.db
+
+# IDEs y editores
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+
+# PHPUnit
+.phpunit.result.cache
+
+# Cobertura de pruebas
+coverage/
+coverage.xml
+
+# Archivos temporales PHP
+*.swp
+*.swo
+
+# Docker
+docker-data/
+docker-volumes/
+
+# Node.js (si existe frontend)
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Build frontend
+dist/
+build/
+public/build/
+
+# Archivos de despliegue locales
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# Certificados locales
+*.pem
+*.key
+*.crt
+
+# Backups
+*.bak
+*.backup
+*.sql
+*.dump
+
+# Archivos generados
+*.cache
+*.tmp
+
+# Mac
+.AppleDouble
+.LSOverride

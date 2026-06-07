@@ -1,0 +1,75 @@
+<?php
+
+declare(strict_types=1);
+
+require_once __DIR__ . '/../vendor/autoload.php';
+
+use Dotenv\Dotenv;
+use FastRoute\RouteCollector;
+use function FastRoute\simpleDispatcher;
+use App\Middleware\JwtMiddleware;
+
+// Load environment variables
+$dotenv = Dotenv::createImmutable(__DIR__ . '/..');
+$dotenv->safeLoad();
+
+// Boot Database
+require_once __DIR__ . '/../config/database.php';
+
+// Build DI Container
+$container = require_once __DIR__ . '/../config/container.php';
+
+// Dispatcher
+$dispatcher = simpleDispatcher(require_once __DIR__ . '/../src/Routes/api.php');
+
+// Fetch method and URI from somewhere
+$httpMethod = $_SERVER['REQUEST_METHOD'];
+$uri = $_SERVER['REQUEST_URI'];
+
+// Strip query string (?foo=bar) and decode URI
+if (false !== $pos = strpos($uri, '?')) {
+    $uri = substr($uri, 0, $pos);
+}
+$uri = rawurldecode($uri);
+
+$routeInfo = $dispatcher->dispatch($httpMethod, $uri);
+
+switch ($routeInfo[0]) {
+    case FastRoute\Dispatcher::NOT_FOUND:
+        header('Content-Type: application/json', true, 404);
+        echo json_encode(['error' => 'Not Found']);
+        break;
+    case FastRoute\Dispatcher::METHOD_NOT_ALLOWED:
+        header('Content-Type: application/json', true, 405);
+        echo json_encode(['error' => 'Method Not Allowed']);
+        break;
+    case FastRoute\Dispatcher::FOUND:
+        $handler = $routeInfo[1];
+        $vars = $routeInfo[2];
+
+        // Middleware logic
+        $protectedRoutes = [
+            '/api/merchants',
+            '/api/keys'
+        ];
+
+        $isProtected = false;
+        foreach ($protectedRoutes as $protected) {
+            if (str_starts_with($uri, $protected) && $uri !== '/api/keys/validate') {
+                $isProtected = true;
+                break;
+            }
+        }
+
+        if ($isProtected) {
+            $jwtMiddleware = new JwtMiddleware();
+            $jwtMiddleware->handle(function($decoded) use ($container, $handler, $vars) {
+                $controller = $container->get($handler[0]);
+                call_user_func_array([$controller, $handler[1]], $vars);
+            });
+        } else {
+            $controller = $container->get($handler[0]);
+            call_user_func_array([$controller, $handler[1]], $vars);
+        }
+        break;
+}
