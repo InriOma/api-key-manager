@@ -15,17 +15,17 @@ class JwtMiddleware
 
         if (!$authHeader || !preg_match('/Bearer\s(\S+)/', $authHeader, $matches)) {
             header('Content-Type: application/json', true, 401);
-            echo json_encode(['error' => 'Unauthorized', 'message' => 'Token not found']);
+            echo json_encode(['error' => 'No autorizado', 'message' => 'Token no encontrado']);
             exit;
         }
 
         $jwt = $matches[1];
         $secret = $_ENV['JWT_SECRET'] ?? getenv('JWT_SECRET') ?? '';
-        $algo = $_ENV['JWT_ALGO'] ?? getenv('JWT_ALGO') ?? 'HS256';
+        $algo = $_ENV['JWT_ALGO'] ?? getenv('JWT_ALGO'] ?? 'HS256';
 
         if (empty($secret)) {
             header('Content-Type: application/json', true, 500);
-            echo json_encode(['error' => 'Internal Server Error', 'message' => 'JWT Secret not configured']);
+            echo json_encode(['error' => 'Error Interno del Servidor', 'message' => 'Secret JWT no configurado']);
             exit;
         }
 
@@ -35,11 +35,12 @@ class JwtMiddleware
         } catch (\Exception $e) {
             header('Content-Type: application/json', true, 401);
             echo json_encode([
-                'error' => 'Invalid token',
+                'error' => 'Token inválido',
                 'message' => $e->getMessage()
             ]);
             exit;
         }
+
     }
 
     private function getAuthHeader(): ?string

@@ -54,7 +54,7 @@ class AuthController
 
         if (!$admin || !password_verify($password, $admin->password_hash)) {
             $this->auditService->log('admin_login_failed', null, ['username' => $username]);
-            $this->json(['error' => 'Invalid credentials'], 401);
+            $this->json(['error' => 'Credenciales inválidas'], 401);
             return;
         }
 

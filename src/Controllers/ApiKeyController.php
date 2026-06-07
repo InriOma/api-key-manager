@@ -38,7 +38,7 @@ class ApiKeyController
     {
         $merchant = $this->merchantRepository->findById($merchantId);
         if (!$merchant) {
-            $this->json(['error' => 'Merchant not found'], 404);
+            $this->json(['error' => 'Comercio no encontrado'], 404);
             return;
         }
 
@@ -63,7 +63,7 @@ class ApiKeyController
     {
         $key = $this->repository->findById($id);
         if (!$key) {
-            $this->json(['error' => 'API Key not found'], 404);
+            $this->json(['error' => 'API Key no encontrada'], 404);
             return;
         }
         $this->json($key);
@@ -73,9 +73,9 @@ class ApiKeyController
     {
         try {
             $this->service->revokeKey($id);
-            $this->json(['message' => 'API Key revoked successfully']);
+            $this->json(['message' => 'API Key revocada con éxito']);
         } catch (ApiKeyNotFoundException $e) {
-            $this->json(['error' => $e->getMessage()], 404);
+            $this->json(['error' => 'API Key no encontrada'], 404);
         }
     }
 
@@ -89,7 +89,7 @@ class ApiKeyController
                 'status' => $result['api_key']->status,
             ]);
         } catch (ApiKeyNotFoundException $e) {
-            $this->json(['error' => $e->getMessage()], 404);
+            $this->json(['error' => 'API Key no encontrada'], 404);
         }
     }
 
@@ -117,7 +117,7 @@ class ApiKeyController
         $plainKey = $input['api_key'] ?? '';
 
         if (empty($plainKey)) {
-            $this->json(['error' => 'API Key is required'], 400);
+            $this->json(['error' => 'La API Key es obligatoria'], 400);
             return;
         }
 

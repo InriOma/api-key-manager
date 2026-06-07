@@ -41,7 +41,7 @@ class MerchantController
         $input = json_decode(file_get_contents('php://input'), true);
         
         if (!isset($input['name'], $input['email'])) {
-            $this->json(['error' => 'Missing required fields'], 400);
+            $this->json(['error' => 'Faltan campos obligatorios'], 400);
             return;
         }
 
@@ -59,7 +59,7 @@ class MerchantController
             $this->json($merchant, 201);
         } catch (\Exception $e) {
             $this->json([
-                'error' => 'Failed to create merchant',
+                'error' => 'Error al crear el comercio',
                 'message' => $e->getMessage()
             ], 500);
         }
@@ -81,7 +81,7 @@ class MerchantController
     {
         $merchant = $this->repository->findById($id);
         if (!$merchant) {
-            $this->json(['error' => 'Merchant not found'], 404);
+            $this->json(['error' => 'Comercio no encontrado'], 404);
             return;
         }
         $this->json($merchant);

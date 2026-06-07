@@ -1,18 +1,18 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Merchant Detail - API Key Manager</title>
+    <title>Detalle del Comercio - Gestor de API Keys</title>
     <script src="https://cdn.tailwindcss.com"></script>
 </head>
 <body class="bg-slate-50 min-h-screen">
     <nav class="bg-white border-b border-slate-200 px-6 py-4 flex justify-between items-center sticky top-0 z-10 shadow-sm">
         <div class="flex items-center gap-4">
-            <a href="/index.html" class="text-slate-500 hover:text-slate-700 font-medium">← Back to Merchants</a>
-            <h1 class="text-xl font-bold text-slate-900 border-l border-slate-200 pl-4">Merchant Detail</h1>
+            <a href="/index.html" class="text-slate-500 hover:text-slate-700 font-medium">← Volver a Comercios</a>
+            <h1 class="text-xl font-bold text-slate-900 border-l border-slate-200 pl-4">Detalle del Comercio</h1>
         </div>
-        <button id="logoutBtn" class="text-sm text-red-600 hover:text-red-700 font-medium">Logout</button>
+        <button id="logoutBtn" class="text-sm text-red-600 hover:text-red-700 font-medium">Cerrar Sesión</button>
     </nav>
 
     <main class="max-w-7xl mx-auto px-6 py-8">
@@ -31,7 +31,7 @@
         <div class="flex justify-between items-center mb-6">
             <h2 class="text-2xl font-bold text-slate-900">API Keys</h2>
             <button id="generateKeyBtn" class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg font-medium shadow-sm transition-colors">
-                + Generate New Key
+                + Generar Nueva Clave
             </button>
         </div>
 
@@ -39,11 +39,11 @@
             <table class="w-full text-left">
                 <thead class="bg-slate-50 border-b border-slate-200">
                     <tr>
-                        <th class="px-6 py-4 text-xs font-bold text-slate-500 uppercase tracking-wider">Key ID</th>
-                        <th class="px-6 py-4 text-xs font-bold text-slate-500 uppercase tracking-wider">Status</th>
-                        <th class="px-6 py-4 text-xs font-bold text-slate-500 uppercase tracking-wider">Created</th>
-                        <th class="px-6 py-4 text-xs font-bold text-slate-500 uppercase tracking-wider">Expires At</th>
-                        <th class="px-6 py-4 text-right text-xs font-bold text-slate-500 uppercase tracking-wider">Actions</th>
+                        <th class="px-6 py-4 text-xs font-bold text-slate-500 uppercase tracking-wider">ID de Clave</th>
+                        <th class="px-6 py-4 text-xs font-bold text-slate-500 uppercase tracking-wider">Estado</th>
+                        <th class="px-6 py-4 text-xs font-bold text-slate-500 uppercase tracking-wider">Creada</th>
+                        <th class="px-6 py-4 text-xs font-bold text-slate-500 uppercase tracking-wider">Expira</th>
+                        <th class="px-6 py-4 text-right text-xs font-bold text-slate-500 uppercase tracking-wider">Acciones</th>
                     </tr>
                 </thead>
                 <tbody id="keysTableBody" class="divide-y divide-slate-100">
@@ -62,22 +62,22 @@
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
                     </svg>
                 </div>
-                <h3 class="text-xl font-bold text-slate-900">New API Key Generated</h3>
-                <p class="text-slate-500 text-sm mt-2">Copy this key now. For security, you won't be able to see it again.</p>
+                <h3 class="text-xl font-bold text-slate-900">Nueva API Key Generada</h3>
+                <p class="text-slate-500 text-sm mt-2">Copia esta clave ahora. Por seguridad, no podrás volver a verla.</p>
             </div>
             
             <div class="relative">
                 <input type="text" id="plainKeyInput" readonly 
                     class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-lg text-slate-900 font-mono text-sm pr-20">
                 <button onclick="copyKey()" class="absolute right-2 top-2 bottom-2 px-3 bg-white border border-slate-200 rounded-md text-sm font-medium hover:bg-slate-50 transition-colors">
-                    Copy
+                    Copiar
                 </button>
             </div>
 
             <div class="mt-8 flex justify-center">
                 <button onclick="document.getElementById('keySuccessModal').classList.add('hidden')" 
                     class="bg-slate-900 text-white px-8 py-2 rounded-lg font-medium hover:bg-slate-800 transition-colors">
-                    Done
+                    Listo
                 </button>
             </div>
         </div>
@@ -100,19 +100,19 @@
                             <p class="text-slate-500 mt-1">${m.email}</p>
                             <div class="flex gap-4 mt-4">
                                 <div class="text-sm"><span class="text-slate-400">ID:</span> <span class="font-mono">${m.id}</span></div>
-                                <div class="text-sm"><span class="text-slate-400">Status:</span> 
-                                    <span class="font-bold text-green-600">${m.status.toUpperCase()}</span>
+                                <div class="text-sm"><span class="text-slate-400">Estado:</span> 
+                                    <span class="font-bold text-green-600">${m.status === 'active' ? 'ACTIVO' : 'INACTIVO'}</span>
                                 </div>
                             </div>
                         </div>
                         <div class="text-right">
-                            <p class="text-xs text-slate-400 uppercase font-bold">Registered Since</p>
+                            <p class="text-xs text-slate-400 uppercase font-bold">Registrado desde</p>
                             <p class="text-lg font-semibold text-slate-700">${new Date(m.created_at).toLocaleDateString()}</p>
                         </div>
                     </div>
                 `;
             } catch (err) {
-                alert('Error loading merchant detail: ' + err.message);
+                alert('Error al cargar detalle del comercio: ' + err.message);
             }
         };
 
@@ -125,7 +125,7 @@
                 const keys = response.data || response;
 
                 if (keys.length === 0) {
-                    tableBody.innerHTML = `<tr><td colspan="5" class="px-6 py-8 text-center text-slate-400 italic">No API keys generated yet.</td></tr>`;
+                    tableBody.innerHTML = `<tr><td colspan="5" class="px-6 py-8 text-center text-slate-400 italic">Aún no se han generado claves API.</td></tr>`;
                     return;
                 }
 
@@ -135,16 +135,16 @@
                         <td class="px-6 py-4 font-mono text-xs text-slate-500">${k.id}</td>
                         <td class="px-6 py-4">
                             <span class="px-2 py-1 text-xs font-bold rounded-full ${k.status === 'active' ? 'bg-green-50 text-green-700' : 'bg-red-50 text-red-700'}">
-                                ${k.status.toUpperCase()}
+                                ${k.status === 'active' ? 'ACTIVA' : (k.status === 'revoked' ? 'REVOCADA' : 'EXPIRADA')}
                             </span>
                         </td>
                         <td class="px-6 py-4 text-sm text-slate-600">${new Date(k.created_at).toLocaleDateString()}</td>
-                        <td class="px-6 py-4 text-sm text-slate-500">${k.expires_at ? new Date(k.expires_at).toLocaleDateString() : 'Never'}</td>
+                        <td class="px-6 py-4 text-sm text-slate-500">${k.expires_at ? new Date(k.expires_at).toLocaleDateString() : 'Nunca'}</td>
                         <td class="px-6 py-4 text-right space-x-2">
                             ${k.status === 'active' ? `
-                                <button onclick="rotateKey('${k.id}')" class="text-blue-600 hover:text-blue-700 text-sm font-semibold">Rotate</button>
-                                <button onclick="revokeKey('${k.id}')" class="text-red-600 hover:text-red-700 text-sm font-semibold">Revoke</button>
-                            ` : '<span class="text-slate-400 text-sm italic">No actions</span>'}
+                                <button onclick="rotateKey('${k.id}')" class="text-blue-600 hover:text-blue-700 text-sm font-semibold">Rotar</button>
+                                <button onclick="revokeKey('${k.id}')" class="text-red-600 hover:text-red-700 text-sm font-semibold">Revocar</button>
+                            ` : '<span class="text-slate-400 text-sm italic">Sin acciones</span>'}
                         </td>
                     `;
                     tableBody.appendChild(row);
@@ -161,29 +161,29 @@
                 document.getElementById('keySuccessModal').classList.remove('hidden');
                 loadKeys();
             } catch (err) {
-                alert('Error generating key: ' + err.message);
+                alert('Error al generar clave: ' + err.message);
             }
         };
 
         const revokeKey = async (id) => {
-            if (!confirm('Are you sure you want to revoke this key? It will be disabled immediately.')) return;
+            if (!confirm('¿Estás seguro de que quieres revocar esta clave? Se desactivará inmediatamente.')) return;
             try {
                 await API.revokeKey(id);
                 loadKeys();
             } catch (err) {
-                alert('Error revoking key: ' + err.message);
+                alert('Error al revocar clave: ' + err.message);
             }
         };
 
         const rotateKey = async (id) => {
-            if (!confirm('Rotating a key will revoke the current one and generate a NEW one. Continue?')) return;
+            if (!confirm('Rotar una clave revocará la actual y generará una NUEVA. ¿Continuar?')) return;
             try {
                 const result = await API.rotateKey(id);
                 document.getElementById('plainKeyInput').value = result.api_key;
                 document.getElementById('keySuccessModal').classList.remove('hidden');
                 loadKeys();
             } catch (err) {
-                alert('Error rotating key: ' + err.message);
+                alert('Error al rotar clave: ' + err.message);
             }
         };
 
@@ -191,7 +191,7 @@
             const input = document.getElementById('plainKeyInput');
             input.select();
             document.execCommand('copy');
-            alert('Key copied to clipboard!');
+            alert('¡Clave copiada al portapapeles!');
         };
 
         document.getElementById('logoutBtn').onclick = () => {

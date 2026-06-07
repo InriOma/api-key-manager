@@ -10,7 +10,7 @@ error_reporting(E_ALL);
 set_exception_handler(function ($e) {
     header('Content-Type: application/json', true, 500);
     echo json_encode([
-        'error' => 'Internal Server Error',
+        'error' => 'Error Interno del Servidor',
         'message' => $e->getMessage()
     ]);
     exit;
@@ -55,11 +55,11 @@ $routeInfo = $dispatcher->dispatch($httpMethod, $uri);
 switch ($routeInfo[0]) {
     case FastRoute\Dispatcher::NOT_FOUND:
         header('Content-Type: application/json', true, 404);
-        echo json_encode(['error' => 'Not Found']);
+        echo json_encode(['error' => 'No Encontrado']);
         break;
     case FastRoute\Dispatcher::METHOD_NOT_ALLOWED:
         header('Content-Type: application/json', true, 405);
-        echo json_encode(['error' => 'Method Not Allowed']);
+        echo json_encode(['error' => 'Método No Permitido']);
         break;
     case FastRoute\Dispatcher::FOUND:
         $handler = $routeInfo[1];

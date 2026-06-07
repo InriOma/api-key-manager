@@ -1,43 +1,43 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Merchants - API Key Manager</title>
+    <title>Comercios - Gestor de API Keys</title>
     <script src="https://cdn.tailwindcss.com"></script>
 </head>
 <body class="bg-slate-50 min-h-screen">
     <nav class="bg-white border-b border-slate-200 px-6 py-4 flex justify-between items-center sticky top-0 z-10 shadow-sm">
-        <h1 class="text-xl font-bold text-slate-900">API Key Manager</h1>
+        <h1 class="text-xl font-bold text-slate-900">Gestor de API Keys</h1>
         <div class="flex items-center gap-4">
             <span id="adminName" class="text-slate-600 text-sm font-medium"></span>
-            <button id="logoutBtn" class="text-sm text-red-600 hover:text-red-700 font-medium">Logout</button>
+            <button id="logoutBtn" class="text-sm text-red-600 hover:text-red-700 font-medium">Cerrar Sesión</button>
         </div>
     </nav>
 
     <main class="max-w-7xl mx-auto px-6 py-8">
         <div class="flex justify-between items-center mb-8">
             <div>
-                <h2 class="text-2xl font-bold text-slate-900">Merchants</h2>
-                <p class="text-slate-500 text-sm">Manage your fintech merchants and their access keys</p>
+                <h2 class="text-2xl font-bold text-slate-900">Comercios</h2>
+                <p class="text-slate-500 text-sm">Gestiona tus comercios fintech y sus claves de acceso</p>
             </div>
             <button id="openModalBtn" class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg font-medium shadow-sm transition-colors">
-                + Create Merchant
+                + Crear Comercio
             </button>
         </div>
 
         <!-- Stats -->
         <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
             <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
-                <p class="text-slate-500 text-xs font-bold uppercase tracking-wider mb-1">Total Merchants</p>
+                <p class="text-slate-500 text-xs font-bold uppercase tracking-wider mb-1">Total Comercios</p>
                 <p id="totalMerchantsCount" class="text-3xl font-bold text-slate-900">0</p>
             </div>
             <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
-                <p class="text-slate-500 text-xs font-bold uppercase tracking-wider mb-1">Active Keys</p>
+                <p class="text-slate-500 text-xs font-bold uppercase tracking-wider mb-1">Claves Activas</p>
                 <p id="activeKeysCount" class="text-3xl font-bold text-green-600">--</p>
             </div>
             <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
-                <p class="text-slate-500 text-xs font-bold uppercase tracking-wider mb-1">Total Requests (24h)</p>
+                <p class="text-slate-500 text-xs font-bold uppercase tracking-wider mb-1">Total Peticiones (24h)</p>
                 <p id="totalRequestsCount" class="text-3xl font-bold text-blue-600">--</p>
             </div>
         </div>
@@ -47,11 +47,11 @@
             <table class="w-full text-left">
                 <thead class="bg-slate-50 border-b border-slate-200">
                     <tr>
-                        <th class="px-6 py-4 text-xs font-bold text-slate-500 uppercase tracking-wider">Name</th>
+                        <th class="px-6 py-4 text-xs font-bold text-slate-500 uppercase tracking-wider">Nombre</th>
                         <th class="px-6 py-4 text-xs font-bold text-slate-500 uppercase tracking-wider">Email</th>
-                        <th class="px-6 py-4 text-xs font-bold text-slate-500 uppercase tracking-wider">Keys</th>
-                        <th class="px-6 py-4 text-xs font-bold text-slate-500 uppercase tracking-wider">Status</th>
-                        <th class="px-6 py-4 text-xs font-bold text-slate-500 uppercase tracking-wider">Created At</th>
+                        <th class="px-6 py-4 text-xs font-bold text-slate-500 uppercase tracking-wider">Claves</th>
+                        <th class="px-6 py-4 text-xs font-bold text-slate-500 uppercase tracking-wider">Estado</th>
+                        <th class="px-6 py-4 text-xs font-bold text-slate-500 uppercase tracking-wider">Fecha Registro</th>
                         <th class="px-6 py-4"></th>
                     </tr>
                 </thead>
@@ -68,22 +68,22 @@
     <!-- Modal -->
     <div id="createModal" class="hidden fixed inset-0 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4 z-50">
         <div class="bg-white rounded-xl shadow-xl max-w-md w-full p-6 border border-slate-200">
-            <h3 class="text-lg font-bold text-slate-900 mb-4">Create New Merchant</h3>
+            <h3 class="text-lg font-bold text-slate-900 mb-4">Crear Nuevo Comercio</h3>
             <form id="createMerchantForm" class="space-y-4">
                 <div>
-                    <label class="block text-sm font-medium text-slate-700 mb-1">Company Name</label>
+                    <label class="block text-sm font-medium text-slate-700 mb-1">Nombre de la Empresa</label>
                     <input type="text" id="mName" required 
                         class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none">
                 </div>
                 <div>
-                    <label class="block text-sm font-medium text-slate-700 mb-1">Email Address</label>
+                    <label class="block text-sm font-medium text-slate-700 mb-1">Correo Electrónico</label>
                     <input type="email" id="mEmail" required 
                         class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none">
                 </div>
                 <div class="flex justify-end gap-3 mt-6">
-                    <button type="button" id="closeModalBtn" class="px-4 py-2 text-slate-600 hover:text-slate-800 font-medium">Cancel</button>
+                    <button type="button" id="closeModalBtn" class="px-4 py-2 text-slate-600 hover:text-slate-800 font-medium">Cancelar</button>
                     <button type="submit" class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg font-medium shadow-sm transition-colors">
-                        Create
+                        Crear
                     </button>
                 </div>
             </form>
@@ -107,7 +107,7 @@
 
             try {
                 const response = await API.getMerchants();
-                const merchants = response.data || response; // Handle paginated object or direct array
+                const merchants = response.data || response;
                 
                 totalCount.textContent = response.total || merchants.length;
 
@@ -123,26 +123,26 @@
                         <td class="px-6 py-4 text-slate-600 text-sm">${m.email}</td>
                         <td class="px-6 py-4">
                             <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-100 text-blue-800">
-                                ${m.api_keys_count || 0} keys
+                                ${m.api_keys_count || 0} claves
                             </span>
                         </td>
                         <td class="px-6 py-4">
                             <span class="px-2 py-1 text-xs font-bold rounded-full ${m.status === 'active' ? 'bg-green-50 text-green-700 border border-green-100' : 'bg-slate-100 text-slate-600'}">
-                                ${m.status.toUpperCase()}
+                                ${m.status === 'active' ? 'ACTIVO' : 'INACTIVO'}
                             </span>
                         </td>
                         <td class="px-6 py-4 text-slate-500 text-sm">
                             ${new Date(m.created_at).toLocaleDateString()}
                         </td>
                         <td class="px-6 py-4 text-right">
-                            <span class="text-blue-600 hover:text-blue-700 font-semibold text-sm">View Details →</span>
+                            <span class="text-blue-600 hover:text-blue-700 font-semibold text-sm">Ver Detalles →</span>
                         </td>
                     `;
                     tableBody.appendChild(row);
                 });
             } catch (err) {
                 console.error(err);
-                alert('Error loading merchants: ' + err.message);
+                alert('Error al cargar comercios: ' + err.message);
             } finally {
                 loader.classList.add('hidden');
             }
@@ -162,7 +162,7 @@
                 modal.classList.add('hidden');
                 loadMerchants();
             } catch (err) {
-                alert('Error creating merchant: ' + err.message);
+                alert('Error al crear comercio: ' + err.message);
             }
         };
 

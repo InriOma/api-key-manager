@@ -49,18 +49,18 @@ class ApiKeyService
 
         if (!$apiKey) {
             $this->auditService->log('api_key_validation_failed', null, ['reason' => 'not_found']);
-            throw new InvalidApiKeyException('Invalid API Key');
+            throw new InvalidApiKeyException('API Key inválida');
         }
 
         if ($apiKey->status !== KeyStatus::ACTIVE->value) {
             $this->auditService->log('api_key_validation_failed', $apiKey->merchant_id, ['reason' => 'inactive_status', 'status' => $apiKey->status]);
-            throw new InvalidApiKeyException('API Key is ' . $apiKey->status);
+            throw new InvalidApiKeyException('La API Key está ' . ($apiKey->status === 'revoked' ? 'revocada' : 'expirada'));
         }
 
         if ($apiKey->expires_at && $apiKey->expires_at < new \DateTime()) {
             $this->repository->update($apiKey->id, ['status' => KeyStatus::EXPIRED->value]);
             $this->auditService->log('api_key_validation_failed', $apiKey->merchant_id, ['reason' => 'expired']);
-            throw new InvalidApiKeyException('API Key has expired');
+            throw new InvalidApiKeyException('La API Key ha expirado');
         }
 
         return $apiKey;
@@ -70,7 +70,7 @@ class ApiKeyService
     {
         $apiKey = $this->repository->findById($id);
         if (!$apiKey) {
-            throw new ApiKeyNotFoundException('API Key not found');
+            throw new ApiKeyNotFoundException('API Key no encontrada');
         }
 
         $this->repository->update($id, [
@@ -85,7 +85,7 @@ class ApiKeyService
     {
         $oldKey = $this->repository->findById($id);
         if (!$oldKey) {
-            throw new ApiKeyNotFoundException('API Key not found');
+            throw new ApiKeyNotFoundException('API Key no encontrada');
         }
 
         // Revoke old key

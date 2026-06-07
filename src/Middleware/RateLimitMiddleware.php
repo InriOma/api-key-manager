@@ -17,7 +17,7 @@ class RateLimitMiddleware
 
         if ($current !== null && (int)$current >= $limit) {
             header('Content-Type: application/json', true, 429);
-            echo json_encode(['error' => 'Too many requests']);
+            echo json_encode(['error' => 'Demasiadas peticiones']);
             exit;
         }
 
