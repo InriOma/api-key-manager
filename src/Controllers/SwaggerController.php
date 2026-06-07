@@ -10,19 +10,19 @@ class SwaggerController
 {
     public function json(): void
     {
-        $openapi = Generator::scan([__DIR__ . '/../../src']);
-        header('Content-Type: application/x-yaml');
-        echo $openapi->toYaml();
+        $openapi = (new Generator())->generate([__DIR__ . '/../../src']);
+        header('Content-Type: application/json');
+        echo $openapi->toJson();
     }
 
     public function ui(): void
     {
         ?>
         <!DOCTYPE html>
-        <html lang="en">
+        <html lang="es">
         <head>
             <meta charset="UTF-8">
-            <title>API Key Manager Documentation</title>
+            <title>Documentación - Gestor de API Keys</title>
             <link rel="stylesheet" href="https://unpkg.com/swagger-ui-dist@5.11.0/swagger-ui.css">
             <link rel="icon" type="image/png" href="https://unpkg.com/swagger-ui-dist@5.11.0/favicon-32x32.png" sizes="32x32" />
             <link rel="icon" type="image/png" href="https://unpkg.com/swagger-ui-dist@5.11.0/favicon-16x16.png" sizes="16x16" />
